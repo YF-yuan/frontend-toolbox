@@ -1,0 +1,182 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "前端工具箱批量功能包",
+  "description": "文件大小、代码 UTF-8 字节上限、规范化后的长度、key 唯一性和数据库冲突需由应用额外校验。Schema 随应用提供，不在离线运行时联网获取。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format",
+    "schemaVersion",
+    "packageId",
+    "snippets"
+  ],
+  "properties": {
+    "format": {
+      "const": "frontend-toolbox-package"
+    },
+    "schemaVersion": {
+      "const": 1
+    },
+    "packageId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80,
+      "pattern": "^[a-z0-9][a-z0-9._-]*$"
+    },
+    "name": {
+      "type": "string",
+      "maxLength": 100
+    },
+    "description": {
+      "type": "string",
+      "maxLength": 500
+    },
+    "snippets": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 10000,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "key",
+          "name",
+          "iconKey",
+          "code"
+        ],
+        "properties": {
+          "key": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80,
+            "pattern": "^[a-z0-9][a-z0-9._-]*$"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 50,
+            "pattern": "\\S"
+          },
+          "iconKey": {
+            "type": "string",
+            "enum": [
+              "code",
+              "upload",
+              "download",
+              "brackets",
+              "timer",
+              "zap",
+              "type",
+              "copy",
+              "calendar",
+              "grid",
+              "clipboard",
+              "link",
+              "database"
+            ]
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 200,
+            "default": ""
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "file",
+              "string",
+              "array",
+              "utility",
+              "browser",
+              "other"
+            ],
+            "default": "other"
+          },
+          "tags": {
+            "type": "array",
+            "maxItems": 10,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 30,
+              "pattern": "\\S"
+            }
+          },
+          "aliases": {
+            "type": "array",
+            "maxItems": 10,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 30,
+              "pattern": "\\S"
+            }
+          },
+          "language": {
+            "type": "string",
+            "enum": [
+              "javascript",
+              "typescript",
+              "vue",
+              "html",
+              "css",
+              "json",
+              "shell",
+              "text"
+            ],
+            "default": "javascript"
+          },
+          "code": {
+            "oneOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "string",
+                  "pattern": "^[^\\r\\n]*$"
+                },
+                "contains": {
+                  "type": "string",
+                  "pattern": "\\S"
+                }
+              }
+            ]
+          },
+          "exampleCode": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[^\\r\\n]*$"
+                }
+              }
+            ]
+          },
+          "environment": {
+            "type": "string",
+            "maxLength": 2000
+          },
+          "dependencies": {
+            "type": "string",
+            "maxLength": 2000
+          },
+          "notes": {
+            "type": "string",
+            "maxLength": 2000
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,152 @@
+{
+  "format": "frontend-toolbox-package",
+  "schemaVersion": 1,
+  "packageId": "frontend-common",
+  "name": "前端常用功能包",
+  "description": "可手工维护的批量功能模板，包含四个零依赖 JavaScript 工具。",
+  "snippets": [
+    {
+      "key": "debounce",
+      "name": "防抖函数",
+      "iconKey": "timer",
+      "description": "连续调用时只在停止触发后执行，支持取消待执行任务。",
+      "category": "utility",
+      "tags": [
+        "防抖",
+        "性能优化"
+      ],
+      "aliases": [
+        "debounce",
+        "延迟执行"
+      ],
+      "language": "javascript",
+      "environment": "支持 setTimeout 的浏览器或 Node.js 环境",
+      "dependencies": "无",
+      "notes": "默认延迟 300ms；不返回被包装函数的执行结果。组件卸载时调用 cancel()。",
+      "code": [
+        "export function debounce(fn, delay = 300) {",
+        "  let timer;",
+        "  function debounced(...args) {",
+        "    clearTimeout(timer);",
+        "    timer = setTimeout(() => {",
+        "      timer = undefined;",
+        "      fn.apply(this, args);",
+        "    }, delay);",
+        "  }",
+        "  debounced.cancel = () => {",
+        "    clearTimeout(timer);",
+        "    timer = undefined;",
+        "  };",
+        "  return debounced;",
+        "}"
+      ],
+      "exampleCode": [
+        "const onSearch = debounce((value) => console.log(value), 300);",
+        "onSearch('数组去重');",
+        "// 组件卸载时：onSearch.cancel();"
+      ]
+    },
+    {
+      "key": "throttle-leading",
+      "name": "节流函数",
+      "iconKey": "zap",
+      "description": "在指定时间间隔内最多执行一次，首次立即执行。",
+      "category": "utility",
+      "tags": [
+        "节流",
+        "性能优化"
+      ],
+      "aliases": [
+        "throttle"
+      ],
+      "language": "javascript",
+      "dependencies": "无",
+      "notes": "仅支持首次立即执行（leading）；忽略间隔内的其他调用，不补执行最后一次。只接受同步函数。",
+      "code": [
+        "export function throttle(fn, interval = 300) {",
+        "  if (!Number.isFinite(interval) || interval < 0) {",
+        "    throw new RangeError('interval 必须是非负有限数字');",
+        "  }",
+        "  let lastTime = -Infinity;",
+        "  return function (...args) {",
+        "    const now = performance.now();",
+        "    if (now - lastTime >= interval) {",
+        "      lastTime = now;",
+        "      return fn.apply(this, args);",
+        "    }",
+        "  };",
+        "}"
+      ],
+      "environment": "支持 performance.now() 的浏览器或 Node.js 环境",
+      "exampleCode": [
+        "const onScroll = throttle(() => console.log('处理滚动'), 200);",
+        "// 浏览器中使用：window.addEventListener('scroll', onScroll);"
+      ]
+    },
+    {
+      "key": "array-unique",
+      "name": "数组去重",
+      "iconKey": "brackets",
+      "description": "使用 Set 对基本类型数组去重并保留首次出现的顺序。",
+      "category": "array",
+      "tags": [
+        "数组",
+        "去重"
+      ],
+      "aliases": [
+        "unique",
+        "去除重复项"
+      ],
+      "language": "javascript",
+      "code": [
+        "export function unique(array) {",
+        "  return [...new Set(array)];",
+        "}"
+      ],
+      "exampleCode": [
+        "unique([1, 2, 2, 3]); // [1, 2, 3]"
+      ],
+      "notes": "对象按引用比较，不支持按对象属性去重。NaN 会被去重，+0 和 -0 视为相同。"
+    },
+    {
+      "key": "format-bytes",
+      "name": "文件大小格式化",
+      "iconKey": "database",
+      "description": "将字节数转换为 B、KiB、MiB 等易读格式。",
+      "category": "file",
+      "tags": [
+        "文件",
+        "格式化"
+      ],
+      "aliases": [
+        "formatBytes",
+        "文件大小"
+      ],
+      "language": "javascript",
+      "dependencies": "无",
+      "code": [
+        "export function formatBytes(bytes, decimals = 2) {",
+        "  if (!Number.isFinite(bytes) || bytes < 0) {",
+        "    throw new RangeError('bytes 必须是非负有限数字');",
+        "  }",
+        "  if (!Number.isInteger(decimals) || decimals < 0 || decimals > 6) {",
+        "    throw new RangeError('decimals 必须是 0 到 6 的整数');",
+        "  }",
+        "  if (bytes === 0) return '0 B';",
+        "  const units = ['B', 'KiB', 'MiB', 'GiB', 'TiB', 'PiB', 'EiB'];",
+        "  const index = Math.min(",
+        "    Math.max(0, Math.floor(Math.log(bytes) / Math.log(1024))),",
+        "    units.length - 1",
+        "  );",
+        "  const value = Number((bytes / 1024 ** index).toFixed(decimals));",
+        "  return `${value} ${units[index]}`;",
+        "}"
+      ],
+      "exampleCode": [
+        "formatBytes(0); // '0 B'",
+        "formatBytes(1536); // '1.5 KiB'"
+      ],
+      "notes": "使用 1024 进制和 IEC 单位；不使用十进制 KB / MB。"
+    }
+  ]
+}
