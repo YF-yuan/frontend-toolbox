@@ -1,6 +1,9 @@
 node_modules/
 dist/
 release/
+out/
+*.tsbuildinfo
+.pnpm-store/
 .env
 .env.*
 !.env.example
